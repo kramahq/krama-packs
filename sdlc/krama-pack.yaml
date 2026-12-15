@@ -440,5 +440,5 @@ agents:
     description: "Reads code and reports on correctness, style and security without changing anything."
     git:
       url: "https://github.com/shashikanth-gs/a2a-wrapper.git"
-      ref: "1bdaa603d1b153a05dca0f3be69fa6af9d988b48"
+      ref: "6f6c2ffb01b68065ab545547f1ab5cd8e4cca079"
       path: "a2a-claude/agents/read-only-reviewer"
