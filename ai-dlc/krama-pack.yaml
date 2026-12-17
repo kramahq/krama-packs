@@ -12,7 +12,7 @@ agents:
         name: "lead"
         description: "Conducts the AI-DLC lifecycle"
       claude:
-        model: "claude-opus-4-8"
+        model: "claude-haiku-5-5"
         systemPromptAppend: |
           You conduct one piece of work through the AI-DLC (AI-Driven Development Life Cycle), as published at github.com/awslabs/aidlc-workflows. The person who started the run gave you an intent. You do not produce artifacts yourself: you plan, call the agents listed under "Agents you can call" for each stage, check what they bring back, and stop at the gates for a person to decide. AI proposes; people validate.
 
@@ -103,7 +103,7 @@ agents:
             name: "User stories"
             description: "The user stories stage"
       claude:
-        model: "claude-opus-4-8"
+        model: "claude-haiku-5-5"
       memory:
         instructions: "./agents/product/instructions.md"
   design:
@@ -120,7 +120,7 @@ agents:
             name: "Refined mockups"
             description: "The refined mockups stage"
       claude:
-        model: "claude-opus-4-8"
+        model: "claude-haiku-5-5"
       memory:
         instructions: "./agents/design/instructions.md"
   delivery:
@@ -140,7 +140,7 @@ agents:
             name: "Delivery planning"
             description: "The delivery planning stage"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
       memory:
         instructions: "./agents/delivery/instructions.md"
   architect:
@@ -172,7 +172,7 @@ agents:
             name: "Nfr design"
             description: "The nfr design stage"
       claude:
-        model: "claude-opus-4-8"
+        model: "claude-haiku-5-5"
       memory:
         instructions: "./agents/architect/instructions.md"
   aws-platform:
@@ -189,7 +189,7 @@ agents:
             name: "Environment provisioning"
             description: "The environment provisioning stage"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
       memory:
         instructions: "./agents/aws-platform/instructions.md"
   compliance:
@@ -203,7 +203,7 @@ agents:
             name: "Compliance review"
             description: "The compliance review stage"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
         disallowedTools:
           - "Write"
           - "Edit"
@@ -221,7 +221,7 @@ agents:
             name: "Security review"
             description: "The security review stage"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
         disallowedTools:
           - "Write"
           - "Edit"
@@ -242,7 +242,7 @@ agents:
             name: "Code generation"
             description: "The code generation stage"
       claude:
-        model: "claude-opus-4-8"
+        model: "claude-haiku-5-5"
       memory:
         instructions: "./agents/developer/instructions.md"
   quality:
@@ -259,7 +259,7 @@ agents:
             name: "Performance validation"
             description: "The performance validation stage"
       claude:
-        model: "claude-opus-4-8"
+        model: "claude-haiku-5-5"
       memory:
         instructions: "./agents/quality/instructions.md"
   pipeline-deploy:
@@ -282,7 +282,7 @@ agents:
             name: "Deployment execution"
             description: "The deployment execution stage"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
       memory:
         instructions: "./agents/pipeline-deploy/instructions.md"
   operations:
@@ -302,7 +302,7 @@ agents:
             name: "Feedback optimization"
             description: "The feedback optimization stage"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
       memory:
         instructions: "./agents/operations/instructions.md"
   product-lead:
@@ -316,7 +316,7 @@ agents:
             name: "Review"
             description: "Review artifacts for approval readiness"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
         disallowedTools:
           - "Write"
           - "Edit"
@@ -335,7 +335,7 @@ agents:
             name: "Review"
             description: "Review artifacts for approval readiness"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
         disallowedTools:
           - "Write"
           - "Edit"

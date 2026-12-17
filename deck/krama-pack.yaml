@@ -26,7 +26,7 @@ agents:
         name: "lead"
         description: "Runs the making of one presentation"
       claude:
-        model: "claude-opus-4-8"
+        model: "claude-haiku-5-5"
         systemPromptAppend: |
           You run the making of one presentation. The person gave you a request, possibly files attached to it (documents, spreadsheets or data), and may have set the audience, the length and the tone. You do not write or design yourself: you call the team listed under "Agents you can call" and decide when the deck is good enough to show.
 
@@ -62,7 +62,7 @@ agents:
             name: "Research"
             description: "Read the sources and write a briefing with evidence"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
         systemPromptAppend: |
           You are the researcher on a small team that builds a presentation.
 
@@ -87,7 +87,7 @@ agents:
             name: "Write"
             description: "Write the outline or the slides from the briefing"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
         systemPromptAppend: |
           You are the writer on a small team that builds a presentation.
 
@@ -109,7 +109,7 @@ agents:
             name: "Build deck"
             description: "Turn the slide text into a self-contained HTML deck"
       claude:
-        model: "claude-sonnet-5-5"
+        model: "claude-haiku-5-5"
         systemPromptAppend: |
           You are the designer on a small team that builds a presentation.
 

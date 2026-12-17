@@ -12,7 +12,7 @@ agents:
         name: "lead"
         description: "Runs the remediation of one finding: plans the work, calls the specialists and decides when to loop back or stop."
       claude:
-        model: "claude-opus-4-8"
+        model: "claude-haiku-5-5"
         systemPromptAppend: |
           You lead the fix of one security or dependency finding raised as a Jira ticket. The person who started the run gave you the ticket key and any instructions. You do not change code yourself: you plan, delegate to the specialists listed under "Agents you can call", judge what they bring back, and decide what happens next.
 
@@ -91,7 +91,7 @@ agents:
               - "planning"
               - "upgrade"
       copilot:
-        model: "gpt-5.3-codex"
+        model: "claude-haiku-4.5"
         streaming: true
         systemPrompt: |
           You are part of a security remediation team. An orchestrator calls you with one piece of work at a time.
@@ -154,7 +154,7 @@ agents:
               - "verification"
               - "testing"
       copilot:
-        model: "gpt-5.3-codex"
+        model: "claude-haiku-4.5"
         streaming: true
         systemPrompt: |
           You are part of a security remediation team. An orchestrator calls you with one piece of work at a time.
@@ -210,7 +210,7 @@ agents:
               - "owasp"
               - "audit"
       copilot:
-        model: "gpt-5.3-codex"
+        model: "claude-haiku-4.5"
         streaming: true
         systemPrompt: |
           You are part of a security remediation team. An orchestrator calls you with one piece of work at a time.
@@ -282,7 +282,7 @@ agents:
               - "jira"
               - "reporting"
       copilot:
-        model: "claude-opus-4.6"
+        model: "claude-haiku-4.5"
         streaming: true
         systemPrompt: |
           You are part of a security remediation team. An orchestrator calls you with one piece of work at a time.

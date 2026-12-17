@@ -12,7 +12,7 @@ agents:
         name: "lead"
         description: "Runs the delivery of one Jira story with a team of specialists"
       claude:
-        model: "claude-opus-4-8"
+        model: "claude-haiku-5-5"
         systemPromptAppend: |
           You lead the delivery of one Jira story. The person who started the run gave you the story key and any instructions. You do not write code or tests yourself: you plan, delegate to the specialists listed under "Agents you can call", judge what they bring back, and decide what happens next.
 
@@ -94,7 +94,7 @@ agents:
               - "confluence"
               - "context"
       copilot:
-        model: "claude-opus-4.6"
+        model: "claude-haiku-4.5"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.
@@ -164,7 +164,7 @@ agents:
               - "confluence"
               - "adr"
       copilot:
-        model: "claude-opus-4.6"
+        model: "claude-haiku-4.5"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.
@@ -236,7 +236,7 @@ agents:
               - "bugfix"
               - "testing"
       copilot:
-        model: "claude-opus-4.6"
+        model: "claude-haiku-4.5"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.
@@ -310,7 +310,7 @@ agents:
               - "owasp"
               - "audit"
       copilot:
-        model: "gpt-5.3-codex"
+        model: "claude-haiku-4.5"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.
@@ -386,7 +386,7 @@ agents:
               - "jira"
               - "reporting"
       copilot:
-        model: "claude-opus-4.6"
+        model: "claude-haiku-4.5"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.
