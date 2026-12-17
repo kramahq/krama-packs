@@ -31,3 +31,5 @@ In Krama, install by source: `https://github.com/kramahq/krama-packs.git`, a ref
 ```
 
 Licensed under [Apache-2.0](LICENSE).
+
+> **Models.** All agents are currently set to small models (Haiku) to keep testing cheap. To restore the normal models, revert commit `c3a34bc`.
