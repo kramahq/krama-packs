@@ -21,6 +21,10 @@ In Krama, install by source: `https://github.com/kramahq/krama-packs.git`, a ref
 - **The MCP gateway (`sdlc`, `tech-debt`).** The specialists reach Jira, Bitbucket and, for `tech-debt`, SonarQube, Black Duck and Artifactory through MCP servers at the addresses the original Software Factory used: `127.0.0.1:4300/servers/<name>/sse` for the gateway and `localhost:4104/mcp` for Bitbucket. Those addresses are shown as network permissions when you install. Edit the pack (or fork it) if your servers are elsewhere. No credential is stored in a pack.
 - **Credentials.** Packs hold no secrets. The backends read theirs from the environment or from the bindings you give at install.
 
+## The official source
+
+Krama refers to this repository as its **official source**: the reviewed agents (`agents/<id>/<backend>/config.json`) and the packs here are what a Krama server lists as _Official_, pinned to one commit of this repository. A pack is any top-level directory that holds a `krama-pack.yaml`; there is no index to keep up to date. A new pack appears in Krama once a release (or an operator, with `KRAMA_OFFICIAL_SOURCE_SHA`) moves the pin to a commit that has it. Krama only reads this repository and refuses to write to it. Changes come through reviewed pull requests. To run your own set, fork it and start Krama with `KRAMA_OFFICIAL_SOURCE=<your fork>` and `KRAMA_OFFICIAL_SOURCE_SHA=<commit>`.
+
 ## Layout
 
 ```
