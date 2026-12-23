@@ -16,7 +16,7 @@ A pack is installed from git at a ref you choose, so it is pinned to one commit.
 |---|---|---|
 | [`sdlc`](sdlc) | Takes a Jira story through analysis, design, development, review and testing. A person approves the requirements and the design. | `lead`, analyst, architect, developer, reviewer, qa, and a read-only second reviewer taken from the a2a-wrapper repository |
 | [`tech-debt`](tech-debt) | Fixes a security or dependency finding with the smallest safe change. A person approves the plan before any code changes. | `lead`, security-architect, patch-developer, reviewer, qa |
-| [`ai-dlc`](ai-dlc) | The AI-Driven Development Life Cycle (Ideation, Inception, Construction, Operation) with a person validating at each gate. | `lead`, 11 domain agents and 2 reviewers |
+| [`aws-aidlc`](aws-aidlc) | An independent rendering of the AI-DLC that AWS publishes (AI-DLC Workflows 2): workflow profiles pick the stages, and a person approves every stage. Not affiliated with AWS. | `conductor`, 11 domain agents, 2 reviewers and a composer |
 | [`deck`](deck) | Turns source files and a brief into a presentation: a briefing, an outline you approve, then a self-contained HTML deck. | `lead`, researcher, writer, designer |
 
 Each pack folder has its own README with its team, its gates, what it asks for at install, and its limits.
@@ -66,14 +66,14 @@ When a run needs a person, it creates a decision in the inbox. `krama decide` (o
 |---|---|---|---|
 | `sdlc` | `a2a-claude` for the lead and the second reviewer, `a2a-copilot` for the specialists | `mcp-atlassian` and `bitbucket` for the team, and `playwright` for qa (started with `npx`) | the request text: a Jira story key and any instructions |
 | `tech-debt` | `a2a-claude` for the lead, `a2a-copilot` for the specialists | `mcp-atlassian` and `bitbucket`; `sonar`, `blackduck` and `artifactory-maven` for the security architect; `sonar` also for the patch developer | the request text: a ticket key and any instructions |
-| `ai-dlc` | `a2a-claude` throughout | none | the request text: the intent |
+| `aws-aidlc` | `a2a-claude` throughout | none | the request text: the intent, and optionally `scope`, `collaborators`, `review`, `summary` and `checkpoints` |
 | `deck` | `a2a-claude` throughout | none | the request text, attached files, and optionally `audience`, `slides` and `tone` |
 
 - **Backends.** A backend must be installed on the machine that runs the agents, signed in, and allowed by your Krama policy.
 - **MCP gateway (`sdlc`, `tech-debt`).** Jira, SonarQube, Black Duck and Artifactory are reached through an MCP gateway at `http://127.0.0.1:4300/servers/<name>/sse` (names `mcp-atlassian`, `sonarqube`, `blackduck`, `artifactory-maven`), and Bitbucket at `http://localhost:4104/mcp`. These addresses are written in the pack files and are shown as network permissions when you install. They are not services Krama provides: you run them, or you change the addresses in your own copy of the pack.
 - **Playwright (`sdlc`).** The qa agent starts `npx -y @playwright/mcp@latest` as a process. Krama marks a server it starts as a process as higher risk in the install review, so read it before you allow it.
 - **Secrets.** The packs declare no secrets and store no credential. The backends read their own sign-in from your environment, and the MCP servers handle their own credentials.
-- **Models.** For now every agent in these packs is set to a small model (Haiku) so that testing is cheap: the orchestrators and the `ai-dlc` and `deck` agents use `claude-haiku-5-5`, and the `sdlc` and `tech-debt` specialists use `claude-haiku-4.5` on `a2a-copilot`. Change the `model` lines in your own copy for real work, or revert commit `c3a34bc` to restore the earlier settings.
+- **Models.** For now every agent in these packs is set to a small model (Haiku) so that testing is cheap: the orchestrators and the `aws-aidlc` and `deck` agents use `claude-haiku-5-5`, and the `sdlc` and `tech-debt` specialists use `claude-haiku-4.5` on `a2a-copilot`. Change the `model` lines in your own copy for real work, or revert commit `c3a34bc` to restore the earlier settings.
 
 ## The official source and pinning
 
