@@ -17,8 +17,6 @@ Version `0.1.0`, early alpha. See [What has been run](#what-has-been-run) for wh
 
 The two blog posts and the paper are AWS's copyright; nothing is copied from them, they are cited. The repository's MIT-0 licence allows reuse without attribution. From it, this pack reuses **names and facts**: agent names, stage names and numbers, artifact file names, profile names and keywords, and the stage-by-profile table. **Every prompt and role description in this pack is written in our own words**, for Krama. No prompt text is copied from the repository, though the roles, the review questions and the working rules follow its ideas closely.
 
-This pack is a separate work from the [`ai-dlc`](../ai-dlc) pack in this repository. `ai-dlc` is a lighter rendering with fewer approval points and no workflow profiles. `aws-aidlc` follows AWS's definition more closely, including an approval at every stage, and costs more of a person's attention for it.
-
 ## The team
 
 AWS's implementation defines 14 agents and a conductor. This pack has the same 15.
