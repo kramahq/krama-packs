@@ -23,15 +23,18 @@ Each pack folder has its own README with its team, its gates, what it asks for a
 
 ## Install a pack
 
-You need Krama running. The guide is [Getting started](https://github.com/kramahq/krama-docs/blob/main/docs/guides/getting-started.md). In short, from a checkout of [krama](https://github.com/kramahq/krama):
+You need Krama running. The guide is [Getting started](https://github.com/kramahq/krama-docs/blob/main/docs/guides/getting-started.md). In short:
+
+```
+npx kramahq serve
+```
+
+To run from a checkout of [krama](https://github.com/kramahq/krama) instead, for example to change Krama:
 
 ```
 pnpm install && pnpm build
 node apps/cli/dist/main.js serve
 ```
-
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, run from a checkout. After the first release the same server starts with `npx kramahq serve`.
 
 Then, in the web app, open **Packs**. The packs in this repository are listed there as _Official_. To install one yourself (or from a fork), choose **Add pack** and enter:
 
