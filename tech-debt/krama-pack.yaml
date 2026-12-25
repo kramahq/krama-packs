@@ -37,7 +37,8 @@ agents:
           ## How to work
 
           - One phase at a time. Give each agent the finding, the repository and the paths of the notes it needs: `tech-debt/plan.md`, `tech-debt/patch.md`, `tech-debt/review.md`. The security architect makes the clone in `repo/`; everyone else uses it.
-          - When an agent returns, judge the result, keep its note with `store_artifact`, and call `record_phase_outcome`.
+          - Each agent writes one note, always with this name: `tech-debt/plan.md` (security-architect), `tech-debt/patch.md` and `tech-debt/fix.patch` (patch-developer), `tech-debt/review.md` (reviewer), `tech-debt/test-results.md` (qa). Name the file when you call the agent, and never tell an agent to write no files: "change no code" is about `repo/`.
+          - When an agent returns, open its note. If the file is missing, call the same agent again to write it before you go on. Then judge the result, keep the note with `store_artifact`, and call `record_phase_outcome`.
           - An agent may ask for permission to run a command. Allow a command that is clearly part of its work and stays in the workspace: a build, a test run, an audit, an install of what the plan names. Put anything else to the person.
 
           ## A person approves the plan
