@@ -1,71 +1,54 @@
 # tech-debt
 
-Fixes one security or dependency finding raised as a Jira ticket, with the smallest safe change.
+Fixes one security or dependency finding with the smallest safe change. Give it a CVE, an advisory, a scanner's report or the text of a ticket, and the Git repository it is about.
 
-Version `0.1.0`, early alpha. This pack has not been run end to end against live agents yet.
+It needs no MCP servers and no API keys: the agents use the web search, the file tools and the terminal that come with Claude, and your own `git`.
 
 ## The team
 
-`lead` is the orchestrator. It plans the work, calls the specialists one phase at a time and keeps the ticket's status and comments up to date. It does not change code. The principle of the team is a small, safe change: the patch developer fixes only what it is assigned and records anything else it notices without acting on it, and the lead holds every agent to that.
+`lead` is the orchestrator. It plans the work, calls the specialists one phase at a time and does not change code. The principle of the team is a small, safe change: the patch developer fixes only what the approved plan names and records anything else it notices without acting on it.
 
-| Agent | Backend and model | Role | Reaches (MCP) |
-|---|---|---|---|
-| `lead` | `a2a-claude`, `claude-haiku-5-5` | Orchestrator | `mcp-atlassian` |
-| `security-architect` | `a2a-copilot`, `claude-haiku-4.5` | Researches the vulnerability or finding, checks whether the upgrade is safe for this code, and creates the remediation sub-tasks in Jira | `mcp-atlassian`, `bitbucket`, `sonar`, `blackduck`, `artifactory-maven` |
-| `patch-developer` | `a2a-copilot`, `claude-haiku-4.5` | Applies one sub-task: a dependency upgrade or a security patch with no change in behaviour. Opens a pull request. Logs anything else it sees without acting on it | `mcp-atlassian`, `bitbucket`, `sonar` |
-| `reviewer` | `a2a-copilot`, `claude-haiku-4.5` | Reviews the pull request for correctness and for anything beyond the assigned fix. Answers APPROVED or CHANGES REQUESTED | `mcp-atlassian`, `bitbucket` |
-| `qa` | `a2a-copilot`, `claude-haiku-4.5` | Checks the fix did not break anything and that the finding is gone. Files bugs | `mcp-atlassian`, `bitbucket` |
+| Agent | Role | Writes |
+|---|---|---|
+| `lead` | Orchestrator | the plan of the run and its outcome |
+| `security-architect` | Clones the repository, researches the finding on the web, checks whether this code is affected and proposes the smallest safe change | `tech-debt/plan.md` |
+| `patch-developer` | Applies the approved plan on a branch, with no change in behaviour | a commit, `tech-debt/fix.patch`, `tech-debt/patch.md` |
+| `reviewer` | Reviews the diff against the plan. Answers APPROVED or CHANGES REQUESTED | `tech-debt/review.md` |
+| `qa` | Runs the tests and the audit, and confirms that the finding is gone | `tech-debt/test-results.md` |
 
-Each specialist has a playbook in `agents/<agent>/memory/`, and the reviewer and qa also have skills there.
+Every agent runs on `a2a-claude` with `claude-haiku-5-5`.
 
-## How a run goes
+## Start a run
 
-1. The lead sets a plan with four phases, each depending on the one before: `research` (security-architect), `patch` (patch-developer), `review` (reviewer) and `testing` (qa).
-2. After `research`, the lead asks a person to approve the plan. Nothing changes in code before that.
-3. The patch developer gets one sub-task at a time. A change beyond the assigned fix is a reason for the reviewer to send the work back, even if the code is correct.
-4. A review that answers CHANGES REQUESTED, a regression found by QA, or a finding that is still reported loops back to `patch`. The platform caps the number of loops. If the same problem returns, the lead stops and asks a person.
-5. The lead moves the ticket through its statuses as each phase starts and ends, and does not mark it Done until every sub-task is Done, Skipped or Won't Do. It ends with a final comment: the phases run, the sub-tasks done out of the total, anything found but not fixed, and the final status.
+```
+krama run pack_tech-debt --param repository=https://github.com/you/your-app.git --input "CVE-2021-23337 in lodash. Fix only this finding." --watch
+```
+
+| Input | What it is |
+|---|---|
+| the request text | The finding, and any instructions |
+| `repository` | The Git repository: an address, or a folder on the machine that runs the agents |
+| `deliver` | `patch` (the default) leaves a commit and a patch file in the run's workspace. `pull-request` also pushes the branch and opens a pull request, after you approve it |
+
+The run works on its own clone in `repo/`. Your folder is not changed.
 
 ## Where a person is asked
 
-- After `research`: approve the findings, the upgrade or patch proposed for each one, the compatibility risks and the sub-tasks that will be created. If the research finds the upgrade is not safe, the lead says so and offers alternatives instead of starting `patch`.
+- After `research`: approve the change, the risks and what will not be fixed. No code changes before that.
+- When an agent wants to run a command that is not on its list. Reading, cloning, `npm test` and local commits are on the list; installing packages, pushing and anything else is asked first. The lead answers for routine work inside the workspace and passes the rest to you.
+- With `deliver=pull-request`: before the branch is pushed.
 - When the same problem keeps coming back after loops, and when the budget is spent.
 
 The decisions arrive in the Krama inbox (`krama inbox`, `krama decide`, or the web app).
 
-## What it asks for at install
+## What it needs
 
-Krama lists each of these for you to allow before it installs the pack.
-
-- **MCP servers.** All are reached over the network, none is started as a process by the pack:
-  - `mcp-atlassian` (SSE) at `http://127.0.0.1:4300/servers/mcp-atlassian/sse`
-  - `sonar` (SSE) at `http://127.0.0.1:4300/servers/sonarqube/sse`
-  - `blackduck` (SSE) at `http://127.0.0.1:4300/servers/blackduck/sse`
-  - `artifactory-maven` (SSE) at `http://127.0.0.1:4300/servers/artifactory-maven/sse`
-  - `bitbucket` (HTTP) at `http://localhost:4104/mcp`
-- **Network hosts.** `127.0.0.1:4300` and `localhost:4104`.
-- **Secrets and variables.** None are declared and none are stored in the pack. The backends and the MCP servers read their own credentials.
-
-The addresses are the ones the original Tech Debt Terminator used. They are not services Krama provides: run an MCP gateway there, or edit the addresses in your own copy of the pack.
-
-Backends: `a2a-claude` and `a2a-copilot` must be installed, signed in and allowed by your Krama policy.
-
-## Inputs and outputs
-
-**Input.** The request text: the ticket key and any instructions.
-
-```
-krama run pack_tech-debt --input "SEC-456. Fix the finding; do not touch unrelated dependencies." --watch
-```
-
-`SEC-456` is a placeholder for a ticket in your Jira.
-
-**Output.** The work happens in your systems: the ticket's status and comments, the remediation sub-tasks, the pull requests the patch developer opens, and any bug sub-tasks QA files. The lead keeps the phase results as artifacts of the run and ends with the final comment on the ticket.
+- `a2a-claude`, installed, signed in and allowed by your Krama policy.
+- `git`, and the tools your project needs to build and test, on the machine that runs the agents.
+- For `deliver=pull-request`: `gh` or `glab`, signed in.
 
 ## Limits
 
-- No agent merges the pull requests.
-- The Tavily web-search server that the original security architect used is not included: it needs an API key, which a pack must not carry. The security architect's playbook still mentions Tavily, so add a search server and a secret binding in your own copy if you want it.
-- The `qa` agent's prompt mentions Playwright tools, but this pack does not give `qa` a Playwright server. It has the backend's own file and shell tools.
-- All agents are on small models for now (see the repository README).
-- The security architect and patch developer playbooks are one long document each, as they were originally, minus the parts about the old runtime's messaging.
+- No agent merges.
+- It does not read Jira, SonarQube, Black Duck or another scanner by itself. Paste the ticket or the report into the request, or add an MCP server in your own copy of the pack.
+- The agents are on a small model so that testing is cheap. Change the `model` lines in your own copy for real work.

@@ -65,15 +65,15 @@ When a run needs a person, it creates a decision in the inbox. `krama decide` (o
 | Pack | Backends | MCP servers it reaches | Inputs |
 |---|---|---|---|
 | `sdlc` | `a2a-claude` for the lead and the second reviewer, `a2a-copilot` for the specialists | `mcp-atlassian` and `bitbucket` for the team, and `playwright` for qa (started with `npx`) | the request text: a Jira story key and any instructions |
-| `tech-debt` | `a2a-claude` for the lead, `a2a-copilot` for the specialists | `mcp-atlassian` and `bitbucket`; `sonar`, `blackduck` and `artifactory-maven` for the security architect; `sonar` also for the patch developer | the request text: a ticket key and any instructions |
+| `tech-debt` | `a2a-claude` throughout | none | the request text: the finding, plus `repository` and optionally `deliver` |
 | `aws-aidlc` | `a2a-claude` throughout | none | the request text: the intent, and optionally `scope`, `collaborators`, `review`, `summary` and `checkpoints` |
 | `deck` | `a2a-claude` throughout | none | the request text, attached files, and optionally `audience`, `slides` and `tone` |
 
 - **Backends.** A backend must be installed on the machine that runs the agents, signed in, and allowed by your Krama policy.
-- **MCP gateway (`sdlc`, `tech-debt`).** Jira, SonarQube, Black Duck and Artifactory are reached through an MCP gateway at `http://127.0.0.1:4300/servers/<name>/sse` (names `mcp-atlassian`, `sonarqube`, `blackduck`, `artifactory-maven`), and Bitbucket at `http://localhost:4104/mcp`. These addresses are written in the pack files and are shown as network permissions when you install. They are not services Krama provides: you run them, or you change the addresses in your own copy of the pack.
+- **MCP gateway (`sdlc`).** Jira is reached through an MCP gateway at `http://127.0.0.1:4300/servers/mcp-atlassian/sse`, and Bitbucket at `http://localhost:4104/mcp`. These addresses are written in the pack files and are shown as network permissions when you install. They are not services Krama provides: you run them, or you change the addresses in your own copy of the pack.
 - **Playwright (`sdlc`).** The qa agent starts `npx -y @playwright/mcp@latest` as a process. Krama marks a server it starts as a process as higher risk in the install review, so read it before you allow it.
 - **Secrets.** The packs declare no secrets and store no credential. The backends read their own sign-in from your environment, and the MCP servers handle their own credentials.
-- **Models.** For now every agent in these packs is set to a small model (Haiku) so that testing is cheap: the orchestrators and the `aws-aidlc` and `deck` agents use `claude-haiku-5-5`, and the `sdlc` and `tech-debt` specialists use `claude-haiku-4.5` on `a2a-copilot`. Change the `model` lines in your own copy for real work, or revert commit `c3a34bc` to restore the earlier settings.
+- **Models.** For now every agent in these packs is set to a small model (Haiku) so that testing is cheap: the orchestrators and the `tech-debt`, `aws-aidlc` and `deck` agents use `claude-haiku-5-5`, and the `sdlc` specialists use `claude-haiku-4.5` on `a2a-copilot`. Change the `model` lines in your own copy for real work, or revert commit `c3a34bc` to restore the earlier settings.
 
 ## The official source and pinning
 
