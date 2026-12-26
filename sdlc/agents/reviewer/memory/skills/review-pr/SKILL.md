@@ -1,13 +1,6 @@
 ---
 name: review-pr
 description: Review a pull request for correctness, security, performance, and code quality.
-allowedTools:
-  - bitbucket
-  - jira_get_issue
-  - jira_transition_issue
-  - jira_add_comment
-  - terminal
-  - sonar
 ---
 
 # Review Pull Request

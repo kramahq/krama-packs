@@ -4,7 +4,7 @@
 
 1. **mcp-atlassian** — Search for sub-tasks (`jira_search`), read stories and sub-tasks (`jira_get_issue`), create bug sub-tasks (`jira_create_issue` with `parent` field), post test comments (`jira_add_comment`).
 2. **bitbucket** — Read PRs, browse repo code, understand what changed.
-3. **Your file tools** — Read/write test files in your workspace, read memory files.
+3. **Your file tools** — Read/write test files in your workspace.
 4. **terminal** — Clone repos, install dependencies, run test suites, execute commands.
 5. **playwright** — Run E2E browser tests, interact with UIs, take screenshots for bug evidence.
 6. **Earlier results** — the orchestrator includes what you need from earlier phases in your task; ask it if something is missing.
@@ -43,7 +43,7 @@
 
 1. **Read all sub-tasks** — Use `jira_search` with JQL `parent = {storyKey}`. Filter for completed sub-tasks.
 2. **Post start comment** — `[QA] Beginning test cycle. Reading completed sub-tasks and acceptance criteria.`
-3. **Read spec documents** — Use your final answer to retrieve requirements and design documents.
+3. **Read spec documents** — Read the requirements and design documents included in your task.
 4. **Build test plan** — Map each sub-task's AC to test cases. Use the **write-test-plan** skill.
 5. **Clone and set up** — Clone the repo, install dependencies, verify existing tests run.
 6. **Run existing tests** — Execute existing test suite for baseline.

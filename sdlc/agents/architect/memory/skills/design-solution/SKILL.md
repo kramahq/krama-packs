@@ -1,10 +1,6 @@
 ---
 name: design-solution
 description: Analyze codebase, identify affected components, and design a pragmatic solution approach.
-allowedTools:
-  - bitbucket
-  - sonar
-  - tavily
 ---
 
 # Design Solution
@@ -20,11 +16,11 @@ Analyze the existing codebase and design a solution that satisfies the requireme
 
 ## Steps
 
-1. Retrieve the requirements document using your final answer.
+1. Read the requirements document that the orchestrator included in your task.
 2. Browse the repository structure — understand tech stack, project layout, dependencies.
 3. Identify which components/files need modification based on requirements.
-4. Check SonarQube for existing technical debt in affected areas.
-5. Search Tavily for best practices, library docs, or upgrade guides if needed.
+4. Look for existing technical debt in affected areas.
+5. Search the web, if you have a tool for it, for best practices, library docs, or upgrade guides if needed.
 6. Design the solution:
    - Which components change?
    - Are migrations needed?

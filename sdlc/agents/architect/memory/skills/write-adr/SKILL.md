@@ -1,9 +1,6 @@
 ---
 name: write-adr
 description: Write an Architecture Decision Record to Confluence for significant design decisions.
-allowedTools:
-  - confluence_create_page
-  - confluence_search
 ---
 
 # Write ADR

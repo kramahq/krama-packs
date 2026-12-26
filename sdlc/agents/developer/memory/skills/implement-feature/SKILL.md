@@ -1,12 +1,6 @@
 ---
 name: implement-feature
 description: Core implementation workflow from Jira sub-task to pull request.
-allowedTools:
-  - jira_get_issue
-  - jira_transition_issue
-  - jira_add_comment
-  - bitbucket
-  - terminal
 ---
 
 # Implement Feature

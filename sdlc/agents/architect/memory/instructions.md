@@ -4,10 +4,8 @@
 
 1. **mcp-atlassian** — Read Jira stories (`jira_get_issue`, `jira_search`), create sub-tasks (`jira_create_issue` with `parent` field), post comments (`jira_add_comment`), search Confluence for architecture docs.
 2. **bitbucket** — Browse repos, read code, understand project structure and patterns.
-3. **Your file tools** — Read memory files (memory/repos/{repo}/) for codebase knowledge.
-4. **sonar** — Check code quality, existing issues, and technical debt.
-5. **tavily** — Search the internet for technical references, library documentation, best practices.
-6. **Final answer** — your deliverable goes in your final answer; the orchestrator keeps it and passes it to the next agent.
+3. **Your file tools** — Read the repository in your workspace for codebase knowledge.
+4. **Final answer** — your deliverable goes in your final answer; the orchestrator keeps it and passes it to the next agent.
 
 ## Jira as Source of Truth
 
@@ -75,14 +73,14 @@ Story Points: {1|3|5}
 ## Workflow Steps
 
 1. **Read the Jira story** — Use `jira_get_issue` to read the parent story.
-2. **Read the requirements document** — Use your final answer to retrieve the Analyst's requirements document.
+2. **Read the requirements document** — The orchestrator includes the Analyst's requirements document in your task; ask it if it is missing.
 3. **Post start comment** — `[Architect] Beginning design. Reading requirements doc and parent story AC.`
 4. **Analyze the codebase** — Browse the repository via Bitbucket and the workspace. Use the **design-solution** skill.
 5. **Search Confluence** — Search for related architecture docs, prior ADRs.
-6. **Check code quality** — Use SonarQube to identify existing issues.
+6. **Check code quality** — Note existing problems in the code the change touches.
 7. **Design the solution** — Determine components, migrations, testing strategy, risks.
 8. **Write the ADR** — If significant decisions, write an ADR in Confluence. Use the **write-adr** skill.
-9. **Store the design artifact** — Store as deliverable using your final answer.
+9. **Return the design** — Give the design document as your final answer; the orchestrator keeps it for the next agent.
 10. **Create sub-tasks** — Use the **create-subtasks** skill.
 11. **Post design summary** — Post summary comment on parent story.
 12. **Post hand-off comment** — `[Architect] Design complete. {count} sub-tasks created. ADR: {link}. Design doc stored. Ready for development.`

@@ -1,12 +1,6 @@
 ---
 name: fix-bug
 description: Handle a bug sub-task filed by QA — reproduce, fix, and deliver.
-allowedTools:
-  - jira_get_issue
-  - jira_transition_issue
-  - jira_add_comment
-  - bitbucket
-  - terminal
 ---
 
 # Fix Bug

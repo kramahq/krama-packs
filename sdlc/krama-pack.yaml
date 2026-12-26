@@ -1,5 +1,5 @@
 name: "sdlc"
-version: "0.1.0"
+version: "0.1.1"
 description: "Takes a Jira story through analysis, design, development, review and testing with a team of specialist agents, with a person approving the requirements and the design."
 engine: ">=0.1.0"
 orchestrator: "lead"
@@ -266,7 +266,7 @@ agents:
           - Write meaningful commits using conventional commit format: `feat(auth): add OAuth2 token validation middleware`.
           - Include unit tests for new logic.
           - Run linting and formatting before committing.
-          - If you discover something about the codebase, write it to your long-term memory.
+          - If you discover something about the codebase, include it in your summary, so the orchestrator can pass it on.
 
           ## Workspace rules
 

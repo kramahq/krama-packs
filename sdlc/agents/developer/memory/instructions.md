@@ -4,7 +4,7 @@
 
 1. **mcp-atlassian** — Read Jira sub-tasks and parent stories (`jira_get_issue`, `jira_search`), transition sub-task status (`jira_get_transitions`, `jira_transition_issue`), post comments (`jira_add_comment`).
 2. **bitbucket** — Clone repos, create branches, read code, create PRs, push commits.
-3. **Your file tools** — Read/write code in your workspace directory. Read memory files.
+3. **Your file tools** — Read/write code in your workspace directory.
 4. **terminal** — Run builds, tests, linting, git commands.
 5. **Earlier results** — the orchestrator includes what you need from earlier phases in your task; ask it if something is missing.
 
@@ -37,7 +37,7 @@
 
 ### Referencing Spec Documents
 
-- Use your final answer to retrieve the design document and requirements document referenced in your sub-task's `## Spec Reference` section.
+- Read the design and requirements documents that the orchestrator included in your task. Your sub-task's `## Spec Reference` section says which parts apply; ask the orchestrator if one is missing.
 - When making implementation decisions, prefer guidance from the design document over your own assumptions.
 - If the design document and sub-task conflict, follow the sub-task and note the discrepancy.
 
@@ -46,9 +46,9 @@
 1. **Read the sub-task** — Use `jira_get_issue` to read your assigned sub-task's full description.
 2. **Transition to In Progress** — Use `jira_get_transitions` then `jira_transition_issue`.
 3. **Post start comment** — `[Developer] Starting implementation. Transitioning to In Progress.`
-4. **Read spec documents** — Use your final answer to retrieve design and requirements documents.
+4. **Read spec documents** — Read the design and requirements documents included in your task.
 5. **Read prior agent comments** — Check parent story for Architect's hand-off.
-6. **Analyze the codebase** — Clone the repo, read memory files, understand existing patterns. Use the **implement-feature** skill.
+6. **Analyze the codebase** — Clone the repo, understand existing patterns. Use the **implement-feature** skill.
 7. **Implement the changes** — Create branch (`feat/{subtask-key}-{short-slug}`), implement following design document.
 8. **Write tests** — Write unit tests covering the sub-task's AC and testing notes.
 9. **Run the test suite** — Run tests, linting, formatting. Fix any failures.
