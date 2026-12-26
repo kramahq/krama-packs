@@ -1,9 +1,6 @@
 ---
 name: create-subtasks
 description: Break a design into Jira sub-tasks with the standard template structure.
-allowedTools:
-  - jira_create_issue
-  - jira_add_comment
 ---
 
 # Create Sub-Tasks
@@ -31,7 +28,7 @@ Break the design document into independent, well-specified Jira sub-tasks that d
    - Labels and Story Points
 4. Ensure sub-tasks are independent when possible (parallelizable).
 5. Include explicit dependency relationships when work must be sequenced.
-6. Store the task breakdown as a deliverable.
+6. Give the task breakdown in your final answer.
 
 ## Output
 

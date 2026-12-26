@@ -1,10 +1,6 @@
 ---
 name: research-confluence
 description: Search and extract relevant documentation from Confluence to inform requirements analysis.
-allowedTools:
-  - confluence_search
-  - confluence_get_page
-  - jira_get_issue
 ---
 
 # Research Confluence

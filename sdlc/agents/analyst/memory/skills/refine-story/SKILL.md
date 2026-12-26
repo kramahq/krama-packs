@@ -1,11 +1,6 @@
 ---
 name: refine-story
 description: Read a Jira story, research docs, and write structured requirements with Given/When/Then acceptance criteria.
-allowedTools:
-  - jira_get_issue
-  - jira_search
-  - jira_add_comment
-  - confluence_search
 ---
 
 # Refine Story

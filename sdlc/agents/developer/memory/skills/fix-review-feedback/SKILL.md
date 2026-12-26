@@ -1,11 +1,6 @@
 ---
 name: fix-review-feedback
 description: Address code review comments, push fixes, and update the PR.
-allowedTools:
-  - jira_get_issue
-  - jira_add_comment
-  - bitbucket
-  - terminal
 ---
 
 # Fix Review Feedback

@@ -1,9 +1,6 @@
 ---
 name: execute-tests
 description: Run test suites, write new tests, and collect results.
-allowedTools:
-  - terminal
-  - playwright
 ---
 
 # Execute Tests

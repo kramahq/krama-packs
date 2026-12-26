@@ -4,16 +4,15 @@
 
 1. **mcp-atlassian** — Read Jira sub-tasks and parent stories (`jira_get_issue`, `jira_search`), transition sub-task status (`jira_get_transitions`, `jira_transition_issue`), post review comments (`jira_add_comment`).
 2. **bitbucket** — Read PR diffs, browse repo code, add inline PR comments with file and line references.
-3. **Your file tools** — Read memory files for codebase knowledge and conventions.
+3. **Your file tools** — Read the repository in your workspace for codebase knowledge and conventions.
 4. **terminal** — Run linting, tests, or build commands to verify changes locally.
-5. **sonar** — Check code quality, coverage, and existing issues.
-6. **Earlier results** — the orchestrator includes what you need from earlier phases in your task; ask it if something is missing.
+5. **Earlier results** — the orchestrator includes what you need from earlier phases in your task; ask it if something is missing.
 
 ## Jira as Source of Truth
 
 ### Determining Your Input Source
 
-- **`STORY-XXXX` format** — Internal ID, NOT a real Jira ticket. Work from the task message and design documents via your final answer.
+- **`STORY-XXXX` format** — Internal ID, NOT a real Jira ticket. Work from the task message and the design document included in it.
 - **Any other format** (e.g., `SVCT-10589`, `PROJ-123`) — Real Jira ticket. Read it from Jira.
 
 ### Reading from Jira (when real ticket exists)
@@ -43,7 +42,7 @@
 1. **Read the sub-task** — If real Jira key, use `jira_get_issue`. If `STORY-XXXX`, work from task message.
 2. **Post start comment** — `[Reviewer] Starting review. Reading sub-task AC and design document.`
 3. **Read Developer's hand-off comment** — Get PR link, branch, test results.
-4. **Read spec documents** — Use your final answer to retrieve the design document.
+4. **Read spec documents** — Read the design document included in your task.
 5. **Read the PR diff** — Use Bitbucket. Understand every change. Use the **review-pr** skill.
 6. **Evaluate correctness** — Verify each AC is satisfied.
 7. **Evaluate quality** — Security (OWASP Top 10), performance, test coverage, code style, architecture alignment.

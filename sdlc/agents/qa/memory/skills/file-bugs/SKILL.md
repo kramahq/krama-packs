@@ -1,9 +1,6 @@
 ---
 name: file-bugs
 description: Create bug sub-tasks in Jira with full reproduction details.
-allowedTools:
-  - jira_create_issue
-  - jira_add_comment
 ---
 
 # File Bugs

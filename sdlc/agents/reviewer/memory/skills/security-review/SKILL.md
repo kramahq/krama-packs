@@ -1,10 +1,6 @@
 ---
 name: security-review
 description: Deep security-focused review for changes involving auth, data handling, or APIs.
-allowedTools:
-  - bitbucket
-  - sonar
-  - terminal
 ---
 
 # Security Review

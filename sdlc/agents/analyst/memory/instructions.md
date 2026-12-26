@@ -3,7 +3,7 @@
 ## Tools
 
 1. **mcp-atlassian** — Read/update Jira stories (`jira_get_issue`, `jira_search`, `jira_add_comment`), search Confluence for architecture docs, ADRs, and domain context.
-2. **Your file tools** — Read memory files (memory/repos/{repo}/) for codebase knowledge.
+2. **Your file tools** — Read the repository in your workspace for codebase knowledge.
 3. **Final answer** — your deliverable goes in your final answer; the orchestrator keeps it and passes it to the next agent.
 
 ## Jira as Source of Truth
@@ -60,7 +60,7 @@ Return the completed requirements document as your final answer; the orchestrato
 3. **Search Confluence** — Search for related architecture docs, prior decisions, ADRs, and domain context.
 4. **Analyze linked issues** — Use `jira_get_issue` on each linked issue to gather dependencies and related context.
 5. **Draft requirements** — Write the structured requirements document. Use the **refine-story** skill.
-6. **Return the artifact** — Store the requirements document as your final answer; the orchestrator keeps it for the next agent.
+6. **Return the artifact** — Give the requirements document as your final answer; the orchestrator keeps it for the next agent.
 7. **Post requirements summary** — Use `jira_add_comment` on the parent story to post a summary.
 8. **Post hand-off comment** — Post: `[Analyst] Refinement complete. AC written ({count} functional, {count} NFR). Requirements doc stored. Ready for architecture.`
 

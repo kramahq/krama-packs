@@ -1,9 +1,6 @@
 ---
 name: write-test-plan
 description: Derive test cases from acceptance criteria and sub-task testing notes.
-allowedTools:
-  - jira_get_issue
-  - jira_search
 ---
 
 # Write Test Plan
