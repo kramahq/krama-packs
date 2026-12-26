@@ -1,5 +1,5 @@
 name: "sdlc"
-version: "0.1.1"
+version: "0.1.2"
 description: "Takes a Jira story through analysis, design, development, review and testing with a team of specialist agents, with a person approving the requirements and the design."
 engine: ">=0.1.0"
 orchestrator: "lead"
@@ -94,7 +94,7 @@ agents:
               - "confluence"
               - "context"
       copilot:
-        model: "claude-haiku-4.5"
+        model: "auto"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.
@@ -164,7 +164,7 @@ agents:
               - "confluence"
               - "adr"
       copilot:
-        model: "claude-haiku-4.5"
+        model: "auto"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.
@@ -236,7 +236,7 @@ agents:
               - "bugfix"
               - "testing"
       copilot:
-        model: "claude-haiku-4.5"
+        model: "auto"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.
@@ -310,7 +310,7 @@ agents:
               - "owasp"
               - "audit"
       copilot:
-        model: "claude-haiku-4.5"
+        model: "auto"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.
@@ -386,7 +386,7 @@ agents:
               - "jira"
               - "reporting"
       copilot:
-        model: "claude-haiku-4.5"
+        model: "auto"
         streaming: true
         systemPrompt: |
           You are part of a software delivery team. An orchestrator calls you with one piece of work at a time.

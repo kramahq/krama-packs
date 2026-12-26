@@ -73,7 +73,7 @@ When a run needs a person, it creates a decision in the inbox. `krama decide` (o
 - **MCP gateway (`sdlc`).** Jira is reached through an MCP gateway at `http://127.0.0.1:4300/servers/mcp-atlassian/sse`, and Bitbucket at `http://localhost:4104/mcp`. These addresses are written in the pack files and are shown as network permissions when you install. They are not services Krama provides: you run them, or you change the addresses in your own copy of the pack.
 - **Playwright (`sdlc`).** The qa agent starts `npx -y @playwright/mcp@latest` as a process. Krama marks a server it starts as a process as higher risk in the install review, so read it before you allow it.
 - **Secrets.** The packs declare no secrets and store no credential. The backends read their own sign-in from your environment, and the MCP servers handle their own credentials.
-- **Models.** For now every agent in these packs is set to a small model (Haiku) so that testing is cheap: the orchestrators and the `tech-debt`, `aws-aidlc` and `deck` agents use `claude-haiku-5-5`, and the `sdlc` specialists use `claude-haiku-4.5` on `a2a-copilot`. Change the `model` lines in your own copy for real work, or revert commit `c3a34bc` to restore the earlier settings.
+- **Models.** For now every agent in these packs is set to a small model (Haiku) so that testing is cheap: the orchestrators and the `tech-debt`, `aws-aidlc` and `deck` agents use `claude-haiku-5-5`, and the `sdlc` specialists let Copilot choose (`auto`), because the models a Copilot plan offers differ. Change the `model` lines in your own copy for real work, or revert commit `c3a34bc` to restore the earlier settings.
 
 ## The official source and pinning
 
