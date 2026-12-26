@@ -11,11 +11,11 @@ Version `0.1.0`, early alpha. This pack has not been run end to end against live
 | Agent | Backend and model | Role | Reaches (MCP) |
 |---|---|---|---|
 | `lead` | `a2a-claude`, `claude-haiku-5-5` | Orchestrator | `mcp-atlassian` |
-| `analyst` | `a2a-copilot`, `claude-haiku-4.5` | Refines the story into requirements with testable Given/When/Then acceptance criteria | `mcp-atlassian` |
-| `architect` | `a2a-copilot`, `claude-haiku-4.5` | Designs the solution, writes the decision record, creates the implementation sub-tasks in Jira. It does not write code | `mcp-atlassian`, `bitbucket` |
-| `developer` | `a2a-copilot`, `claude-haiku-4.5` | Implements one sub-task per call and opens a pull request. Also fixes review feedback and bugs | `mcp-atlassian`, `bitbucket` |
-| `reviewer` | `a2a-copilot`, `claude-haiku-4.5` | Reviews the pull request and answers APPROVED or CHANGES REQUESTED | `mcp-atlassian`, `bitbucket` |
-| `qa` | `a2a-copilot`, `claude-haiku-4.5` | Writes and runs tests against the acceptance criteria and files bugs as sub-tasks | `mcp-atlassian`, `bitbucket`, `playwright` |
+| `analyst` | `a2a-copilot`, `auto` | Refines the story into requirements with testable Given/When/Then acceptance criteria | `mcp-atlassian` |
+| `architect` | `a2a-copilot`, `auto` | Designs the solution, writes the decision record, creates the implementation sub-tasks in Jira. It does not write code | `mcp-atlassian`, `bitbucket` |
+| `developer` | `a2a-copilot`, `auto` | Implements one sub-task per call and opens a pull request. Also fixes review feedback and bugs | `mcp-atlassian`, `bitbucket` |
+| `reviewer` | `a2a-copilot`, `auto` | Reviews the pull request and answers APPROVED or CHANGES REQUESTED | `mcp-atlassian`, `bitbucket` |
+| `qa` | `a2a-copilot`, `auto` | Writes and runs tests against the acceptance criteria and files bugs as sub-tasks | `mcp-atlassian`, `bitbucket`, `playwright` |
 | `code-reviewer` | `a2a-claude` | A read-only second opinion that the reviewer can ask for on large or risky changes | none |
 
 `code-reviewer` is not in this repository. It is the wrapper's own `a2a-claude/agents/read-only-reviewer`, taken from [`a2a-wrapper`](https://github.com/shashikanth-gs/a2a-wrapper) at a pinned commit (see `krama-pack.yaml`). Update the pin on purpose, after reading what changed.
@@ -67,7 +67,7 @@ krama run pack_sdlc --input "PROJ-123. Keep the change behind the existing featu
 
 - The Jira statuses above must exist in your workflow, and the lead moves the story through them.
 - No agent merges the pull requests. The reviewer is told not to merge, and the pack has no devops agent, so a person merges.
-- All agents are on small models for now (see the repository README).
+- The Copilot agents use `auto`: Copilot picks a model from your plan. The other agents are on small models for now (see the repository README).
 - A sub-task meant for someone who is not on this team cannot be done: the lead moves it to Skipped or Won't Do with a comment.
 
 ## Differences from the original Software Factory
